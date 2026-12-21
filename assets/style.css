@@ -1,0 +1,136 @@
+@font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(fonts/playfair-display-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format("woff2")}
+
+:root{--bg:#F4EEE3;--ink:#1D1B18;--mute:#6F675C;--line:#D8CEBD;--acc:#B3261E;--card:#FBF7F0;--pad:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:Playfair,Georgia,serif}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--acc);font-weight:600;text-transform:uppercase}
+
+/* Шапка */
+.site-head{border-bottom:2px solid var(--ink)}
+.site-head .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:16px}
+.logo{font-family:Playfair,serif;font-weight:700;font-size:34px;line-height:1;white-space:nowrap}
+.logo small{display:block;font:600 11px Onest,sans-serif;letter-spacing:.2em;color:var(--acc);margin-bottom:6px;text-transform:uppercase}
+.site-nav{display:flex;gap:28px;font-size:15px}
+.site-nav a{padding:4px 0;white-space:nowrap;border-bottom:2px solid transparent}
+.site-nav a:hover{border-color:var(--line)}
+.site-nav a[aria-current]{border-color:var(--acc)}
+
+/* Главная */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:44px 0 36px;border-bottom:1px solid var(--line)}
+.intro h1{font-family:Playfair,serif;font-size:58px;line-height:1.05}
+.intro h1 i{font-weight:400;color:var(--acc)}
+.intro p{font-size:18px;color:var(--mute);margin-top:18px;max-width:480px}
+.feat{display:block;border:1px solid var(--line);background:var(--card);padding:22px 24px;transition:border-color .15s}
+.feat:hover{border-color:var(--ink)}
+.feat .pic{height:150px;display:grid;place-items:center}
+.feat h3{font-family:Playfair,serif;font-size:28px;margin:4px 0 6px}
+.feat p{font-size:14px;color:var(--mute);margin:0}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:28px 0 16px}
+.toolbar h2{font-family:Playfair,serif;font-size:28px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.field input,.field select{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 12px;min-height:42px}
+.field input{width:240px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px}
+.chip{font:inherit;font-size:14px;background:transparent;border:1px solid var(--line);padding:7px 14px;min-height:38px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute)}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:56px}
+.card{display:block;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px 22px;transition:background .15s}
+.card:hover{background:var(--card)}
+.card .pic{height:96px;display:grid;place-items:center;margin-bottom:12px}
+.card .no{font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.card h3{font-family:Playfair,serif;font-size:21px;margin:2px 0}
+.card .m{font-size:13px;color:var(--mute)}
+.empty{border:1px dashed var(--line);padding:40px;text-align:center;margin-bottom:56px}
+.empty h3{font-family:Playfair,serif;font-size:24px;margin-bottom:6px}
+.empty button{margin-top:14px}
+.btn{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;padding:11px 18px;min-height:44px;cursor:pointer;display:inline-block}
+
+/* Страница модели */
+.model{display:grid;grid-template-columns:1fr 340px;gap:56px;padding:36px 0 56px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}
+.crumbs a:hover{color:var(--ink)}
+.model h1{font-family:Playfair,serif;font-size:76px;line-height:1;margin:8px 0 14px}
+.lead{font-family:Playfair,serif;font-style:italic;font-size:22px;line-height:1.45;color:#3b362f;max-width:640px}
+.plate{margin:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;display:grid;place-items:center}
+.plate div{width:min(620px,100%)}
+.model h2,.page h2{font-family:Playfair,serif;font-size:26px;margin:0 0 8px}
+.prose p{margin-bottom:12px;max-width:680px;color:#2f2b26}
+.prose p:first-of-type::first-letter{font-family:Playfair,serif;font-size:58px;float:left;line-height:.9;margin:6px 10px 0 0;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin-bottom:20px}
+dl.pass{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+dl.pass dt{color:var(--mute)} dl.pass dd{font-weight:600}
+dl.pass dd a{border-bottom:1px solid var(--line)}
+.tl>div{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl>div:last-child{border-bottom:0}
+.tl b{font-family:Playfair,serif;color:var(--acc);font-size:17px}
+.fact{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin-top:24px;max-width:680px}
+.fact b{display:block;font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.pager{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:32px}
+.pager a{padding:16px 0}.pager a:last-child{text-align:right}
+.pager small{display:block;color:var(--mute);font-size:12px;letter-spacing:.14em}
+.pager span{font-family:Playfair,serif;font-size:20px}
+
+/* Хронология и дизайнеры */
+.page{padding-top:40px;padding-bottom:56px}
+.page>h1{font-family:Playfair,serif;font-size:52px;line-height:1.1;margin:6px 0 10px}
+.page>p{color:var(--mute);font-size:18px;max-width:640px;margin-bottom:32px}
+.year{display:grid;grid-template-columns:140px 1fr;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.year>b{font-family:Playfair,serif;font-size:40px;color:var(--acc);line-height:1}
+.row{display:flex;gap:18px;align-items:center;padding:6px 0}
+.row .pic{width:120px;flex:none}
+.row h3{font-family:Playfair,serif;font-size:20px}
+.row p{font-size:14px;color:var(--mute)}
+.designer{border-top:1px solid var(--line);padding:24px 0}
+.designer h2{margin-bottom:12px}
+.about{max-width:720px}
+.about p{margin-bottom:14px}
+
+/* Подвал */
+.site-foot{border-top:2px solid var(--ink);padding:22px 0 28px;font-size:13px;color:var(--mute)}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.site-foot a{border-bottom:1px solid var(--line)}
+
+@media (max-width:1024px){
+  :root{--pad:32px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .model{grid-template-columns:1fr}
+  .intro{gap:32px}
+}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .site-head .wrap{flex-direction:column;align-items:flex-start;gap:14px;padding-top:20px}
+  .logo{font-size:28px}
+  .site-nav{gap:6px 18px;flex-wrap:wrap;font-size:14px}
+  .intro{grid-template-columns:1fr;padding-top:28px}
+  .intro h1{font-size:40px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card{padding:14px}
+  .card .pic{height:70px}
+  .field input{width:100%}
+  .controls,.controls .field{width:100%}
+  .model h1{font-size:48px}
+  .lead{font-size:19px}
+  .year{grid-template-columns:1fr;gap:10px}
+  .row .pic{width:90px}
+  .page>h1{font-size:38px}
+}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
